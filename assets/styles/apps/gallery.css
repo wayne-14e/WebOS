@@ -72,7 +72,7 @@
         backdrop-filter: blur(7px);
 }
 
-.download_image {
+.download_photo {
     background-color: var(--accent-primary);
     padding: 1px;
     position: absolute;
@@ -84,7 +84,7 @@
     fill: #fff;
 }
 
-.download_image:hover {
+.download_photo:hover {
     outline: 1px solid var(--accent-secondary);
 }
 

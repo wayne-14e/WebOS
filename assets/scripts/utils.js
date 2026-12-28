@@ -32,17 +32,22 @@ function updateBatteryUI(battery) {
     batteryElem.innerText = batteryIcon + batteryLevel + '%' + chargingIcon;
 }
 
-navigator.getBattery().then((battery) => {
-    updateBatteryUI(battery);
-
-    battery.addEventListener('levelchange', () => {
+try {
+    navigator.getBattery().then((battery) => {
         updateBatteryUI(battery);
-    });
 
-    battery.addEventListener('chargingchange', () => {
-        updateBatteryUI(battery);
+        battery.addEventListener('levelchange', () => {
+            updateBatteryUI(battery);
+        });
+
+        battery.addEventListener('chargingchange', () => {
+            updateBatteryUI(battery);
+        });
     });
-});
+}
+catch {
+    window.alert("Your browser doesn't support getBattery function so either to go Chrome or ignore this message :]")
+}
 
 
 // [ Security ]
